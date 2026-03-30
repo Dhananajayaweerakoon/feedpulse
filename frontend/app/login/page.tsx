@@ -40,19 +40,38 @@ export default function LoginPage() {
           <p className="text-sm text-gray-500 mt-1">FeedPulse Dashboard</p>
         </div>
         <form onSubmit={handleLogin} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-8 space-y-4">
-          {error && <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">{error}</div>}
+          {error && (
+            <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">
+              {error}
+            </div>
+          )}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
-            <input type="email" required className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              value={creds.email} onChange={e => setCreds(c => ({ ...c, email: e.target.value }))} />
+            <input
+              type="email"
+              required
+              className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              placeholder="admin@feedpulse.com"
+              value={creds.email}
+              onChange={e => setCreds(c => ({ ...c, email: e.target.value }))}
+            />
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
-            <input type="password" required className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              value={creds.password} onChange={e => setCreds(c => ({ ...c, password: e.target.value }))} />
+            <input
+              type="password"
+              required
+              className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              placeholder="••••••••"
+              value={creds.password}
+              onChange={e => setCreds(c => ({ ...c, password: e.target.value }))}
+            />
           </div>
-          <button type="submit" disabled={loading}
-            className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white font-medium py-3 rounded-xl text-sm transition-colors">
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white font-medium py-3 rounded-xl text-sm transition-colors"
+          >
             {loading ? 'Signing in...' : 'Sign in'}
           </button>
         </form>

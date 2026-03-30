@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FeedPulse — AI-Powered Product Feedback Platform
 
-## Getting Started
+FeedPulse is a full-stack internal tool that collects product feedback and uses Google Gemini AI to automatically categorise, prioritise, and summarise submissions — giving product teams instant clarity on what to build next.
 
-First, run the development server:
+## Tech Stack
 
+| Layer | Technology |
+|-------|-----------|
+| Frontend | Next.js 14 (App Router), TypeScript, Tailwind CSS |
+| Backend | Node.js, Express, TypeScript |
+| Database | MongoDB, Mongoose |
+| AI | Google Gemini 1.5 Flash |
+| Auth | JWT (JSON Web Tokens) |
+
+## Screenshots
+
+<!-- Add screenshots after running locally -->
+
+## How to Run Locally
+
+### Prerequisites
+- Node.js v18+
+- MongoDB running locally (or MongoDB Atlas URI)
+- Google Gemini API key (free at aistudio.google.com)
+
+### 1. Clone the repo
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/YOUR_USERNAME/feedpulse.git
+cd feedpulse
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Set up the backend
+```bash
+cd backend
+npm install
+cp .env.example .env   # then fill in your values
+npm run dev
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Set up the frontend
+```bash
+cd ../frontend
+npm install
+cp .env.example .env.local   # set NEXT_PUBLIC_API_URL=http://localhost:4000
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 4. Open in browser
+- Feedback form: http://localhost:3000
+- Admin dashboard: http://localhost:3000/dashboard
+- Admin login: use the email/password from your `.env`
 
-## Learn More
+## Environment Variables
 
-To learn more about Next.js, take a look at the following resources:
+### backend/.env
+```
+PORT=4000
+MONGODB_URI=mongodb://localhost:27017/feedpulse
+GEMINI_API_KEY=your_key_here
+JWT_SECRET=your_secret_here
+ADMIN_EMAIL=admin@feedpulse.com
+ADMIN_PASSWORD=your_password_here
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### frontend/.env.local
+```
+NEXT_PUBLIC_API_URL=http://localhost:4000
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## What I Would Build Next
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Real user authentication so multiple admins can log in separately
+- Email notifications to the submitter when their feedback status changes
+- A Kanban board view (New → In Review → Resolved) as an alternative to the table
+- Data visualisation dashboard showing feedback trends over time
+- Webhook support so the team can get Slack/Discord notifications for high-priority feedback

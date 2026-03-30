@@ -93,11 +93,18 @@ export default function Dashboard() {
           <p className="text-sm text-gray-500">{total} total submissions</p>
         </div>
         <div className="flex gap-3">
-          <button onClick={fetchSummary} className="text-sm bg-indigo-50 hover:bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg transition-colors">
+          <button
+            onClick={fetchSummary}
+            className="text-sm bg-indigo-50 hover:bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg transition-colors"
+          >
             {summaryLoading ? 'Generating...' : 'AI Weekly Summary'}
           </button>
-          <button onClick={() => { clearToken(); router.push('/login'); }}
-            className="text-sm text-gray-500 hover:text-gray-700">Logout</button>
+          <button
+            onClick={() => { clearToken(); router.push('/login'); }}
+            className="text-sm text-gray-500 hover:text-gray-700"
+          >
+            Logout
+          </button>
         </div>
       </header>
 
@@ -114,22 +121,31 @@ export default function Dashboard() {
         <div className="bg-white rounded-xl border border-gray-100 p-4 mb-4 flex flex-wrap gap-3 items-center">
           <input
             placeholder="Search title or summary..."
-            className="border border-gray-200 rounded-lg px-3 py-2 text-sm flex-1 min-w-48 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 flex-1 min-w-48 focus:outline-none focus:ring-2 focus:ring-indigo-500"
             value={filters.search}
             onChange={e => { setFilters(f => ({ ...f, search: e.target.value })); setPage(1); }}
           />
-          <select className="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none"
-            value={filters.category} onChange={e => { setFilters(f => ({ ...f, category: e.target.value })); setPage(1); }}>
+          <select
+            className="border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            value={filters.category}
+            onChange={e => { setFilters(f => ({ ...f, category: e.target.value })); setPage(1); }}
+          >
             <option value="">All categories</option>
             {['Bug', 'Feature Request', 'Improvement', 'Other'].map(c => <option key={c}>{c}</option>)}
           </select>
-          <select className="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none"
-            value={filters.status} onChange={e => { setFilters(f => ({ ...f, status: e.target.value })); setPage(1); }}>
+          <select
+            className="border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            value={filters.status}
+            onChange={e => { setFilters(f => ({ ...f, status: e.target.value })); setPage(1); }}
+          >
             <option value="">All statuses</option>
             {STATUS_OPTIONS.map(s => <option key={s}>{s}</option>)}
           </select>
-          <select className="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none"
-            value={filters.sort} onChange={e => setFilters(f => ({ ...f, sort: e.target.value }))}>
+          <select
+            className="border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            value={filters.sort}
+            onChange={e => setFilters(f => ({ ...f, sort: e.target.value }))}
+          >
             <option value="createdAt">Sort: Newest</option>
             <option value="priority">Sort: Priority</option>
             <option value="sentiment">Sort: Sentiment</option>
@@ -156,7 +172,9 @@ export default function Dashboard() {
                   <tr key={item._id} className="hover:bg-gray-50 transition-colors">
                     <td className="px-4 py-3">
                       <p className="font-medium text-gray-900 truncate max-w-48">{item.title}</p>
-                      {item.ai_summary && <p className="text-xs text-gray-400 truncate max-w-48 mt-0.5">{item.ai_summary}</p>}
+                      {item.ai_summary && (
+                        <p className="text-xs text-gray-400 truncate max-w-48 mt-0.5">{item.ai_summary}</p>
+                      )}
                     </td>
                     <td className="px-4 py-3 text-gray-600">{item.category}</td>
                     <td className="px-4 py-3">
@@ -177,7 +195,7 @@ export default function Dashboard() {
                     </td>
                     <td className="px-4 py-3">
                       <select
-                        className="border border-gray-200 rounded-lg px-2 py-1 text-xs focus:outline-none"
+                        className="border border-gray-200 rounded-lg px-2 py-1 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                         value={item.status}
                         onChange={e => updateStatus(item._id, e.target.value)}
                       >
@@ -190,11 +208,19 @@ export default function Dashboard() {
                     <td className="px-4 py-3">
                       <div className="flex gap-2">
                         {!item.ai_processed && (
-                          <button onClick={() => retrigger(item._id)}
-                            className="text-xs text-indigo-600 hover:text-indigo-800">Re-analyze</button>
+                          <button
+                            onClick={() => retrigger(item._id)}
+                            className="text-xs text-indigo-600 hover:text-indigo-800"
+                          >
+                            Re-analyze
+                          </button>
                         )}
-                        <button onClick={() => deleteItem(item._id)}
-                          className="text-xs text-red-400 hover:text-red-600">Delete</button>
+                        <button
+                          onClick={() => deleteItem(item._id)}
+                          className="text-xs text-red-400 hover:text-red-600"
+                        >
+                          Delete
+                        </button>
                       </div>
                     </td>
                   </tr>
@@ -208,11 +234,21 @@ export default function Dashboard() {
             <div className="px-4 py-3 border-t border-gray-100 flex items-center justify-between text-sm text-gray-500">
               <span>{total} results</span>
               <div className="flex gap-2">
-                <button disabled={page === 1} onClick={() => setPage(p => p - 1)}
-                  className="px-3 py-1 border border-gray-200 rounded-lg disabled:opacity-40 hover:bg-gray-50">Previous</button>
+                <button
+                  disabled={page === 1}
+                  onClick={() => setPage(p => p - 1)}
+                  className="px-3 py-1 border border-gray-200 rounded-lg disabled:opacity-40 hover:bg-gray-50 text-gray-700"
+                >
+                  Previous
+                </button>
                 <span className="px-3 py-1">Page {page} of {pages}</span>
-                <button disabled={page === pages} onClick={() => setPage(p => p + 1)}
-                  className="px-3 py-1 border border-gray-200 rounded-lg disabled:opacity-40 hover:bg-gray-50">Next</button>
+                <button
+                  disabled={page === pages}
+                  onClick={() => setPage(p => p + 1)}
+                  className="px-3 py-1 border border-gray-200 rounded-lg disabled:opacity-40 hover:bg-gray-50 text-gray-700"
+                >
+                  Next
+                </button>
               </div>
             </div>
           )}

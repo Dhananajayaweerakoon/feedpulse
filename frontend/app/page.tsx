@@ -71,7 +71,7 @@ export default function SubmitPage() {
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Title *</label>
             <input
-              className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
               placeholder="Summarise your feedback in one line"
               maxLength={120}
               value={form.title}
@@ -83,7 +83,7 @@ export default function SubmitPage() {
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Category *</label>
             <select
-              className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
               value={form.category}
               onChange={e => setForm(f => ({ ...f, category: e.target.value }))}
             >
@@ -97,7 +97,7 @@ export default function SubmitPage() {
               <span className="text-xs text-gray-400">{form.description.length} chars (min 20)</span>
             </div>
             <textarea
-              className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
+              className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
               rows={5}
               placeholder="Describe your feedback in detail..."
               value={form.description}
@@ -110,7 +110,7 @@ export default function SubmitPage() {
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Name (optional)</label>
               <input
-                className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 placeholder="Your name"
                 value={form.submitterName}
                 onChange={e => setForm(f => ({ ...f, submitterName: e.target.value }))}
@@ -120,7 +120,7 @@ export default function SubmitPage() {
               <label className="block text-sm font-medium text-gray-700 mb-1">Email (optional)</label>
               <input
                 type="email"
-                className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 placeholder="you@example.com"
                 value={form.submitterEmail}
                 onChange={e => setForm(f => ({ ...f, submitterEmail: e.target.value }))}
