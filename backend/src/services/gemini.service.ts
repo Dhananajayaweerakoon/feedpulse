@@ -1,6 +1,5 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
-
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY as string);
+import * as fs from 'fs';
 
 interface GeminiAnalysis {
   category: string;
@@ -10,14 +9,24 @@ interface GeminiAnalysis {
   tags: string[];
 }
 
+// Helper to ensure we only init if the key exists when the function is called
+function getGenAI() {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    throw new Error("GEMINI_API_KEY is missing from environment variables!");
+  }
+  return new GoogleGenerativeAI(apiKey);
+}
+
 export async function analyzeWithGemini(
   title: string,
   description: string
 ): Promise<GeminiAnalysis | null> {
   try {
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+    const genAI = getGenAI();
+   const model = genAI.getGenerativeModel({ model: 'gemini-flash-latest' });
 
-    const prompt = `Analyse this product feedback. Return ONLY valid JSON with these exact fields, no extra text, no markdown:
+    const prompt = `Analyse this product feedback. Return ONLY valid JSON with these exact fields:
 {
   "category": "Bug | Feature Request | Improvement | Other",
   "sentiment": "Positive | Neutral | Negative",
@@ -29,21 +38,34 @@ export async function analyzeWithGemini(
 Title: ${title}
 Description: ${description}`;
 
-    const result = await model.generateContent(prompt);
-    const text = result.response.text().trim();
-
-    const clean = text.replace(/```json|```/g, '').trim();
-    const parsed = JSON.parse(clean) as GeminiAnalysis;
+    const result = await model.generateContent({
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        generationConfig: {
+            // This guarantees the model returns clean JSON without markdown!
+            responseMimeType: "application/json",
+        }
+    });
+    
+    const text = result.response.text();
+    const parsed = JSON.parse(text) as GeminiAnalysis;
     return parsed;
+    
   } catch (error) {
-    console.error('Gemini analysis failed:', error);
+    fs.appendFileSync('gemini_debug.txt', 'Analyze Error: ' + (error instanceof Error ? error.stack : String(error)) + '\n');
+    console.error('\n❌ Gemini Analysis Failed:', error);
     return null; 
   }
 }
 
 export async function generateWeeklySummary(feedbackItems: Array<{ title: string; description: string }>): Promise<string> {
   try {
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+    const genAI = getGenAI();
+    const model = genAI.getGenerativeModel({ model: 'gemini-flash-latest' });
+    
+    if (feedbackItems.length === 0) {
+        return "Not enough feedback this week to generate a summary.";
+    }
+
     const feedbackText = feedbackItems
       .map((f, i) => `${i + 1}. ${f.title}: ${f.description}`)
       .join('\n');
@@ -57,7 +79,11 @@ Return a short paragraph (3-5 sentences) describing the top 3 themes.`;
 
     const result = await model.generateContent(prompt);
     return result.response.text();
-  } catch {
-    return 'Unable to generate summary at this time.';
+    
+  } catch (error) {
+    fs.appendFileSync('gemini_debug.txt', 'Summary Error: ' + (error instanceof Error ? error.stack : String(error)) + '\n');
+    // Logging this is crucial so you know exactly why the summary failed!
+    console.error('\n❌ Gemini Summary Failed:', error);
+    return 'Error: ' + (error instanceof Error ? error.message : String(error));
   }
 }

@@ -1,0 +1,15 @@
+{
+  "success": true,
+  "text": "{\n  \"category\": \"Bug\",\n  \"sentiment\": \"Neutral\",\n  \"priority_score\": 1,\n  \"summary\": \"This is a test submission containing placeholder text.\",\n  \"tags\": [\"test\", \"bug\", \"qa\"]\n}",
+  "parsed_try": {
+    "category": "Bug",
+    "sentiment": "Neutral",
+    "priority_score": 1,
+    "summary": "This is a test submission containing placeholder text.",
+    "tags": [
+      "test",
+      "bug",
+      "qa"
+    ]
+  }
+}

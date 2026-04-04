@@ -1,0 +1,48 @@
+﻿[dotenv@17.3.1] injecting env (6) from .env -- tip: ΓÜÖ∩╕Å  override existing env vars with { override: true }
+node : FAILED gemini-pro: 
+[GoogleGenerativeAI 
+Error]: Error fetching 
+from https://generativelan
+guage.googleapis.com/v1bet
+a/models/gemini-pro:genera
+teContent: [404 Not 
+Found] models/gemini-pro 
+is not found for API 
+version v1beta, or is not 
+supported for 
+generateContent. Call 
+ListModels to see the 
+list of available models 
+and their supported 
+methods.
+At line:1 char:1
++ node test_gemini.js 
+2>&1 | Out-File -Encoding 
+utf8 test_out_utf8.txt
++ ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo        
+      : NotSpecified: (F  
+  AILED gemini-p...port   
+ ed methods.:String) [    
+], RemoteException
+    + FullyQualifiedError 
+   Id : NativeCommandErr  
+  or
+ 
+FAILED gemini-1.5-flash: 
+[GoogleGenerativeAI 
+Error]: Error fetching 
+from https://generativelan
+guage.googleapis.com/v1bet
+a/models/gemini-1.5-flash:
+generateContent: [404 Not 
+Found] 
+models/gemini-1.5-flash 
+is not found for API 
+version v1beta, or is not 
+supported for 
+generateContent. Call 
+ListModels to see the 
+list of available models 
+and their supported 
+methods.
